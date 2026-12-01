@@ -86,7 +86,7 @@
   <header id="site-header" class="sticky top-0 inset-x-0 z-[1000] w-full max-w-full bg-coconutCream/95 backdrop-blur-md border-b border-sandBorder transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
 
-      <!-- Left Zone: DT Monogram Box + Full Name & Subtitle (Never shrunk or truncated on mobile) -->
+      <!-- Left Zone: DT Monogram Box + Full Name & Subtitle -->
       <a href="#top" class="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none shrink-0" aria-label="Dakota Taylor Home">
         <div class="w-10 h-10 border border-cognac bg-coconutIvory group-hover:bg-cognac transition-colors flex items-center justify-center rounded-sm shrink-0">
           <span class="text-sm font-medium tracking-widest text-espresso group-hover:text-coconutIvory transition-colors">DT</span>
@@ -1030,8 +1030,8 @@
 
         </div>
 
-        <!-- Contact Form Below Contact Row -->
-        <div class="mt-10 max-w-2xl bg-coconutIvory border border-sandBorder rounded-xl p-6 sm:p-8 shadow-sm">
+        <!-- Centered Contact Form Below Contact Row -->
+        <div class="mt-10 w-full max-w-2xl mx-auto bg-coconutIvory border border-sandBorder rounded-xl p-6 sm:p-8 shadow-sm">
           <p class="text-sm sm:text-base font-normal text-roastBrown">
             Have an opportunity or project in mind? Send a message below.
           </p>
@@ -1039,10 +1039,10 @@
           <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="contact-form flex flex-col gap-4 mt-5">
             <input type="hidden" name="access_key" value="28f6c313-eaf5-41fe-9909-dd15c4777caf" />
 
-            <!-- Customizes the email subject line you receive -->
+            <!-- Customizes the email subject line received -->
             <input type="hidden" name="subject" value="Portfolio Conversation" />
 
-            <!-- Optional: Honeypot spam protection (stays hidden from real humans) -->
+            <!-- Honeypot spam protection (stays hidden from real humans) -->
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
             <div class="form-group flex flex-col gap-1.5">
@@ -1154,26 +1154,30 @@ Best,</textarea>
   <script>
     // Multi-tier fallback handler for Google Drive images
     function handleDriveImageError(imgEl) {
-      if (!imgEl) return;
-      const step = Number(imgEl.getAttribute('data-fallback-step') || '0');
-      const lh3Url = imgEl.getAttribute('data-fallback-lh3');
-      const localUrl = imgEl.getAttribute('data-fallback-local');
-      const label = imgEl.getAttribute('data-fallback-label') || 'Dakota+Taylor';
+      try {
+        if (!imgEl) return;
+        const step = Number(imgEl.getAttribute('data-fallback-step') || '0');
+        const lh3Url = imgEl.getAttribute('data-fallback-lh3');
+        const localUrl = imgEl.getAttribute('data-fallback-local');
+        const label = imgEl.getAttribute('data-fallback-label') || 'Dakota+Taylor';
 
-      if (step === 0 && lh3Url) {
-        imgEl.setAttribute('data-fallback-step', '1');
-        imgEl.src = lh3Url;
-        return;
+        if (step === 0 && lh3Url) {
+          imgEl.setAttribute('data-fallback-step', '1');
+          imgEl.src = lh3Url;
+          return;
+        }
+
+        if (step === 1 && localUrl) {
+          imgEl.setAttribute('data-fallback-step', '2');
+          imgEl.src = localUrl;
+          return;
+        }
+
+        imgEl.onerror = null;
+        imgEl.src = 'https://placehold.co/800x600/EFE4D5/241913?text=' + label;
+      } catch (err) {
+        imgEl.onerror = null;
       }
-
-      if (step === 1 && localUrl) {
-        imgEl.setAttribute('data-fallback-step', '2');
-        imgEl.src = localUrl;
-        return;
-      }
-
-      imgEl.onerror = null;
-      imgEl.src = 'https://placehold.co/800x600/EFE4D5/241913?text=' + label;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
